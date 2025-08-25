@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    
+    <input type="text" id="novaTarefa" placeholder="Digite sua tarefa">
+
+    <!-- Campo para digitar a tarefa que deseja remover -->
+    <input type="text" id="removerTarefa" placeholder="Digite o que deseja remover">
+
+    <!-- Botões de ação -->
+    <button id="botaoAdicionar">Adicionar</button>
+    <button id="botaoRemover">Remover</button>
+
+    <!-- Lista onde as tarefas vão aparecer -->
+    <ul id="listaTarefa"></ul>
+
+    <!-- JavaScript -->
+    <script>
+        // Função para adicionar tarefa
+        function adicionarTarefa() {
+            const input = document.getElementById("novaTarefa"); // Pega o campo de input
+            const tarefa = input.value.trim(); // Pega o texto digitado (sem espaços)
+
+            if (tarefa === "") {
+                alert("Digite uma tarefa válida!");
+                return;
+            }
+
+            const li = document.createElement("li"); // Cria um novo <li>
+            li.textContent = tarefa; // Coloca o texto dentro do <li>
+
+            document.getElementById("listaTarefa").appendChild(li); // Adiciona o <li> na lista
+
+            input.value = ""; // Limpa o campo após adicionar
+        }
+
+        // Função para remover tarefa
+        function removerTarefa() {
+            const inputRemover = document.getElementById("removerTarefa"); // Campo de remover
+            const tarefaParaRemover = inputRemover.value.trim(); // Texto a ser removido
+
+            const lista = document.getElementById("listaTarefa"); // A lista de tarefas
+            const itens = lista.getElementsByTagName("li"); // Todos os <li> da lista
+
+            for (let i = 0; i < itens.length; i++) {
+                if (itens[i].textContent === tarefaParaRemover) {
+                    lista.removeChild(itens[i]); // Remove o item da lista
+                    break; // Para após remover a primeira ocorrência
+                }
+            }
+
+            inputRemover.value = ""; // Limpa o campo de remoção
+        }
+
+        // Manipulação de eventos (forma recomendada)
+        document.getElementById("botaoAdicionar").addEventListener("click", adicionarTarefa);
+        document.getElementById("botaoRemover").addEventListener("click", removerTarefa);
+    </script>
+
+</body>
+</html>
